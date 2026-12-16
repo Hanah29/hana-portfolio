@@ -1,6 +1,14 @@
 
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+
 import Home from "./sections/Home";
+import About from "./sections/About";
+import Skills from "./sections/Skills";
+import Projects from "./sections/Projects";
+import Experience from "./sections/Experience";
+import Services from "./sections/Services";
+import Contact from "./sections/Contact";
 
 function App() {
   return (
@@ -10,15 +18,15 @@ function App() {
 
       <main>
         <Home />
-
-        {/* OTHER SECTIONS WILL BE ADDED HERE */}
-        <section id="about" className="min-h-screen" />
-        <section id="skills" className="min-h-screen" />
-        <section id="projects" className="min-h-screen" />
-        <section id="experience" className="min-h-screen" />
-        <section id="contact" className="min-h-screen" />
-
+        <About />
+        <Skills />
+        <Projects />
+        <Experience />
+        <Services />
+        <Contact />
       </main>
+
+      <Footer />
 
     </div>
   );

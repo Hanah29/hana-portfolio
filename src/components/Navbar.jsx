@@ -4,14 +4,16 @@ import { useState } from "react";
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "Experience", href: "#experience" },
-    { name: "Contact", href: "#contact" },
-  ];
+
+const navLinks = [
+  { name: "Home", href: "#home" },
+  { name: "About", href: "#about" },
+  { name: "Skills", href: "#skills" },
+  { name: "Projects", href: "#projects" },
+  { name: "Experience", href: "#experience" },
+  { name: "Services", href: "#services" },
+  { name: "Contact", href: "#contact" },
+];
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -51,7 +53,7 @@ function Navbar() {
           href="#contact"
           className="hidden rounded-full bg-[#8B542E] px-6 py-3 text-sm font-semibold text-white transition duration-300 hover:bg-[#A66A3D] hover:shadow-lg hover:shadow-[#8B542E]/20 lg:block"
         >
-          Hire Me
+          H M
         </a>
 
         {/* MOBILE MENU BUTTON */}

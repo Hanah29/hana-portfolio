@@ -16,7 +16,7 @@ function Home() {
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-16 lg:grid-cols-2">
 
         {/* LEFT SIDE - INTRODUCTION */}
-        <div className="text-center lg:text-left">
+        <div className="animate-fade-up text-center lg:text-left">
 
           <p className="mb-6 inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.3em] text-[#C49A72]">
             <span className="h-px w-8 bg-[#8B542E]" />
@@ -88,12 +88,21 @@ function Home() {
               LinkedIn ↗
             </a>
 
+<a
+  href="/Hana-Ayalew-CV.pdf"
+  download
+  className="rounded-full border border-[#8B542E] px-8 py-4 font-semibold text-[#F1E7DC] transition hover:bg-[#241912]"
+>
+  Download My CV ↓
+</a>
+
+
           </div>
 
         </div>
 
         {/* RIGHT SIDE - PROFILE IMAGE */}
-        <div className="relative mx-auto w-full max-w-md">
+        <div className="animate-float relative mx-auto w-full max-w-md">
 
           {/* OUTER GLOW */}
           <div className="absolute inset-4 rounded-[2rem] bg-[#8B542E]/30 blur-3xl" />
