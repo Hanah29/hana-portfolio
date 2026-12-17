@@ -18,9 +18,9 @@ const journey = [
   },
    {
     type: "Remote Internship",
-    title: "Software Developer Intern",
+    title: "Web Developer Intern",
     organization: "Kuraz Technologies PLC",
-    period: "May 2022 – June 2026",
+    period: "July 2025 – September 2025",
     description:
       "Gained practical experience in user interface design using Figma and backend development using Laravel. Strengthened understanding of application design, backend development, and working in a remote development environment.",
   },

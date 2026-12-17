@@ -36,7 +36,7 @@ function About() {
               Hello! I'm Hana Ayalew Mhiret.
             </p>
 
-            <h3 className="mb-6 text-3xl font-bold leading-snug text-[#F1E7DC]">
+            <h3 className="mb-5 text-lg font-semibold text-[#F1E7DC]">
             A dedicated Software Engineering graduate with a passion for building innovative digital solutions.
             </h3>
 

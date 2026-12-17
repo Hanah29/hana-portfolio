@@ -1,31 +1,31 @@
 
 const services = [
-  {
+   {
     number: "01",
-    title: "Frontend Development",
+    title: "Full-Stack Development",
     description:
-      "Building modern, responsive and attractive user interfaces using React, JavaScript and Tailwind CSS.",
+      "Developing web applications with frontend interfaces, backend functionality, APIs, and databases.",
     symbol: "01",
-  },
-  {
+  } , {
     number: "02",
-    title: "Backend Development",
+    title: "UI Design & Prototyping",
     description:
-      "Creating server-side applications, REST APIs and backend functionality using Node.js and Express.",
+      "Designing clean user interfaces, website layouts, and interactive prototypes using Figma.",
     symbol: "02",
   },
   {
     number: "03",
-    title: "Database Management",
+    title: "Website Development",
     description:
-      "Working with MongoDB to organize, store and manage application data.",
+      "Creating responsive, modern, and user-friendly websites for businesses and individuals.",
     symbol: "03",
   },
+
   {
     number: "04",
-    title: "Full Stack Development",
+    title: "Data Entry & Digital Support",
     description:
-      "Combining frontend, backend and database technologies to develop complete web applications.",
+      "Providing accurate data entry, information management, document processing, and digital administrative support.",
     symbol: "04",
   },
 ];

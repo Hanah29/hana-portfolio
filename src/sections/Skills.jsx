@@ -1,20 +1,24 @@
 
 const skillGroups = [
   {
-    title: "Frontend Development",
-    skills: ["HTML5", "CSS3", "JavaScript", "React.js", "Tailwind CSS"],
+    title: "Web & Software Development",
+    skills: ["HTML5", "CSS3", "JavaScript", "React.js", "Tailwind CSS", "Node.js", "Express.js","NestJS","PHP","Laravel","Python","Java","c++"],
   },
   {
-    title: "Backend Development",
-    skills: ["Node.js", "Express.js", "REST APIs"],
+    title: "Database & Mobile Development",
+    skills: ["MongoDB", "PostgreSQL","SQL","React Native", "Android Development"],
   },
   {
-    title: "Database",
-    skills: ["MongoDB", "Mongoose"],
+    title: "UI/UX Design, Testing & Deployment",
+    skills: ["Figma", "Cypress","JUnit", "Docker","Git", "GitHub","Vercel", "Netlify","Render"],
   },
   {
-    title: "Tools & Technologies",
-    skills: ["Git", "GitHub", "VS Code", "Vite", "npm"],
+    title: "Digital Platforms & Data Management",
+    skills: ["LMIS", "Musaned", "easy enjaz", "FETA Agency Application","TeleSign", "Wafid"],
+  },
+    {
+    title: "Professional & Interpersonal Skills",
+    skills: ["Problem-Solving", "Communication", "Teamwork", "Time Management","Adaptability"],
   },
 ];
 
@@ -26,7 +30,7 @@ function Skills() {
 
         <div className="mb-16 text-center">
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-[#C49A72]">
-            My technical abilities
+           WHAT I WORK WITH
           </p>
 
           <h2 className="text-4xl font-bold text-[#F1E7DC] sm:text-5xl">
@@ -34,8 +38,7 @@ function Skills() {
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-[#B8A89A]">
-            Technologies and tools I use to build modern
-            and functional web applications.
+            A combination of technical expertise, digital tools, and professional abilities.
           </p>
         </div>
 
