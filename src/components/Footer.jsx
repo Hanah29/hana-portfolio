@@ -35,7 +35,7 @@ function Footer() {
         <div className="flex gap-5">
 
           <a
-            href="https://github.com/"
+            href="https://github.com/Hanah29"
             target="_blank"
             rel="noreferrer"
             className="text-sm font-semibold text-[#C49A72] hover:text-white"
@@ -44,12 +44,20 @@ function Footer() {
           </a>
 
           <a
-            href="https://www.linkedin.com/"
+            href="https://www.linkedin.com/in/hana-ayalew-335767360?utm_source=share_via&utm_content=profile&utm_medium=member_android"
             target="_blank"
             rel="noreferrer"
             className="text-sm font-semibold text-[#C49A72] hover:text-white"
           >
             LinkedIn ↗
+          </a>
+          <a
+            href="https://t.me/Naniya08"
+            target="_blank"
+            rel="noreferrer"
+            className="text-sm font-semibold text-[#C49A72] hover:text-white"
+          >
+            Telegram ↗
           </a>
 
         </div>
@@ -64,7 +72,7 @@ function Footer() {
         </p>
 
         <p className="mt-3 text-xs text-[#8B542E]">
-          Designed and developed with passion.
+         Designed and developed by Hana Ayalew Mhiret.
         </p>
 
       </div>

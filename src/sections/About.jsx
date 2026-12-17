@@ -37,50 +37,53 @@ function About() {
             </p>
 
             <h3 className="mb-6 text-3xl font-bold leading-snug text-[#F1E7DC]">
-              A passionate developer who loves building digital experiences.
+            A dedicated Software Engineering graduate with a passion for building innovative digital solutions.
             </h3>
 
             <p className="mb-5 leading-8 text-[#B8A89A]">
-              I am a Full Stack Developer interested in creating
-              modern, responsive and user-friendly web applications.
-              I enjoy transforming ideas into functional digital
-              products through creativity and technology.
+             I am a Software Engineering graduate from Debre Berhan University, 
+             where I completed my Bachelor's degree in 2026. I am passionate about technology,
+             problem-solving, and developing innovative web applications that create meaningful digital experiences.
             </p>
 
             <p className="mb-8 leading-8 text-[#B8A89A]">
-              My development interests include frontend design,
-              backend development, database management and
-              building complete web applications.
-              I am continuously learning and improving my skills
-              through practical projects.
+             Throughout my academic journey, I worked on various website development projects
+              that helped me build a strong foundation in programming and software development. 
+              I also gained practical exposure through both onsite and remote internship experiences, 
+              where I developed my ability to adapt, collaborate, and learn in professional environments.
             </p>
+            <p className="mb-8 leading-8 text-[#B8A89A]">Currently, I am gaining professional experience at 
+              a foreign employment agency while continuing to strengthen my technical skills and pursue my passion for
+               Full-Stack Web Development.</p>
+                <p className="mb-8 leading-8 text-[#B8A89A]">I am always eager to learn new technologies, take on challenges, 
+                  and transform creative ideas into reliable, user-friendly digital experiences. My goal is to grow as a software professional and contribute to impactful projects.</p>
 
             <div className="grid grid-cols-2 gap-5 border-t border-[#8B542E]/30 pt-7">
 
               <div>
                 <h4 className="font-semibold text-[#F1E7DC]">
-                  Name
+                 Education
                 </h4>
                 <p className="mt-2 text-sm text-[#B8A89A]">
-                  Hana Ayalew Mhiret
+                  BSc Software Engineering
                 </p>
               </div>
 
               <div>
                 <h4 className="font-semibold text-[#F1E7DC]">
-                  Profession
+                 Specialization
                 </h4>
                 <p className="mt-2 text-sm text-[#B8A89A]">
-                  Full Stack Developer
+                  Full-Stack Development
                 </p>
               </div>
 
               <div>
                 <h4 className="font-semibold text-[#F1E7DC]">
-                  Main Focus
+                  Career Goal
                 </h4>
                 <p className="mt-2 text-sm text-[#B8A89A]">
-                  Web Development
+                 Building impactful software
                 </p>
               </div>
 

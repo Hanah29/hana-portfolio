@@ -32,14 +32,11 @@ function Home() {
           </h1>
 
           <h2 className="mb-6 text-2xl font-semibold text-[#C49A72] sm:text-3xl">
-            Full Stack Developer
+            Full-Stack Developer | Software Engineering Graduate
           </h2>
 
           <p className="mx-auto mb-9 max-w-xl text-base leading-8 text-[#B8A89A] lg:mx-0">
-            I build modern, responsive and user-friendly web
-            applications. I enjoy turning creative ideas into
-            beautiful digital experiences using modern web
-            technologies.
+I build modern websites and meaningful digital experiences. Turning ideas into functional, beautiful, and user-friendly web applications through code and creativity.
           </p>
 
           {/* BUTTONS */}
@@ -57,7 +54,14 @@ function Home() {
               className="rounded-full border border-[#8B542E] px-8 py-4 font-semibold text-[#F1E7DC] transition duration-300 hover:-translate-y-1 hover:bg-[#241912]"
             >
               Contact Me
-            </a>
+            </a> <a
+  href="/Hana-Ayalew-CV.pdf"
+  download
+  className="rounded-full border border-[#8B542E] px-8 py-4 font-semibold text-[#F1E7DC] transition hover:bg-[#241912]"
+>
+  Download My CV ↓
+</a>
+
 
           </div>
 
@@ -69,7 +73,7 @@ function Home() {
             </span>
 
             <a
-              href="https://github.com/"
+              href="https://github.com/Hanah29"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
@@ -79,7 +83,7 @@ function Home() {
             </a>
 
             <a
-              href="https://www.linkedin.com/"
+              href="https://www.linkedin.com/in/hana-ayalew-335767360?utm_source=share_via&utm_content=profile&utm_medium=member_android"
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
@@ -87,16 +91,14 @@ function Home() {
             >
               LinkedIn ↗
             </a>
-
-<a
-  href="/Hana-Ayalew-CV.pdf"
-  download
-  className="rounded-full border border-[#8B542E] px-8 py-4 font-semibold text-[#F1E7DC] transition hover:bg-[#241912]"
->
-  Download My CV ↓
-</a>
-
-
+          <a
+            href="https://t.me/Naniya08"
+            target="_blank"
+            rel="noreferrer"
+            className="text-sm font-semibold text-[#C49A72] hover:text-white"
+          >
+            Telegram ↗
+          </a>
           </div>
 
         </div>

@@ -1,5 +1,37 @@
 
 const journey = [
+    {
+    type: "Education",
+    title: "Bachelor of Science in Software Engineering",
+    organization: "Debre Berhan University",
+    period: "May 2022 – June 2026",
+    description:
+      "Successfully completed a Bachelor's degree in Software Engineering, gaining academic knowledge and practical foundations in programming, software development, database management, web technologies, and software engineering principles.",
+  },
+   {
+    type: "Onsite Internship",
+    title: "Software Developer Intern",
+    organization: "Qemer Software Technology PLC",
+    period: "March 2025 – June 2025",
+    description:
+      "Participated in company training and worked on a Registration Management System. Gained practical experience in frontend and backend development, building application features using React.js, Node.js, Express.js, MongoDB, and Tailwind CSS.",
+  },
+   {
+    type: "Remote Internship",
+    title: "Software Developer Intern",
+    organization: "Kuraz Technologies PLC",
+    period: "May 2022 – June 2026",
+    description:
+      "Gained practical experience in user interface design using Figma and backend development using Laravel. Strengthened understanding of application design, backend development, and working in a remote development environment.",
+  },
+  {
+    type: "Professional Experience",
+    title: "Data Encoder & Administrative Assistant",
+    organization: "Omiyad Foreign Employment Agency",
+    period: "July 2026 – Present",
+    description:
+      "Responsible for encoding and managing applicant information across various digital platforms, processing recruitment documentation, and assisting with employment procedures. Experienced in handling passport and contract uploads, LMIS registration, visa processing, medical appointment checks, insurance applications, and applicant verification using online employment systems.",
+  },
   {
     type: "Development Journey",
     title: "Full Stack Development",
@@ -8,22 +40,7 @@ const journey = [
     description:
       "Developing practical web applications using React, JavaScript, Tailwind CSS, Node.js, Express and MongoDB. Building projects to strengthen frontend and backend development skills.",
   },
-  {
-    type: "Professional Experience",
-    title: "Add Your Professional Job Title",
-    organization: "Add Your Organization",
-    period: "Add Your Employment Period",
-    description:
-      "Add a short description of your responsibilities, achievements and professional experience.",
-  },
-  {
-    type: "Education",
-    title: "Add Your Qualification",
-    organization: "Add Your School or University",
-    period: "Add Your Study Period",
-    description:
-      "Add your educational background, qualification and relevant achievements.",
-  },
+
 ];
 
 function Experience() {

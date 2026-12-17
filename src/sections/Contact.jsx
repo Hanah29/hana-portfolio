@@ -65,9 +65,7 @@ ${form.message}
             </h3>
 
             <p className="mb-10 leading-8 text-[#B8A89A]">
-              I'm interested in discussing web development
-              projects, professional opportunities and
-              creative collaborations.
+            I am interested in software development opportunities, collaborations,  and projects where I can apply my skills, learn from others, and contribute to meaningful digital solutions.
             </p>
 
             <div className="space-y-7">
@@ -81,7 +79,7 @@ ${form.message}
                   href="mailto:YOUR_EMAIL@example.com"
                   className="break-all text-[#F1E7DC] hover:text-[#C49A72]"
                 >
-                  YOUR_EMAIL@example.com
+                  hanaam1629@gmail.com
                 </a>
               </div>
 
