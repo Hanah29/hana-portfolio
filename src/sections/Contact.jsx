@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 function Contact() {
@@ -19,7 +18,8 @@ function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const email = "YOUR_EMAIL@example.com";
+    // Your email address
+    const email = "hanaam1629@gmail.com";
 
     const body = `
 Name: ${form.name}
@@ -36,69 +36,76 @@ ${form.message}
   };
 
   return (
-    <section id="contact" className="bg-[#0D0B09] px-6 py-24 lg:px-12">
+    <section
+      id="contact"
+      className="flex min-h-[calc(100vh-80px)] items-center bg-[#0D0B09] px-5 py-10 lg:px-12 lg:py-12"
+    >
+      <div className="mx-auto w-full max-w-7xl">
 
-      <div className="mx-auto max-w-7xl">
-
-        <div className="mb-16 text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-[#C49A72]">
+        {/* SECTION HEADING */}
+        <div className="mb-8 text-center">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-[#C49A72]">
             Get in touch
           </p>
 
-          <h2 className="text-4xl font-bold text-[#F1E7DC] sm:text-5xl">
+          <h2 className="text-3xl font-bold text-[#F1E7DC] sm:text-4xl">
             Contact <span className="text-[#A66A3D]">Me</span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-[#B8A89A]">
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-[#B8A89A]">
             Have a project or an opportunity?
             I'd love to hear from you.
           </p>
         </div>
 
-        <div className="grid gap-12 lg:grid-cols-2">
+        {/* MAIN CONTENT */}
+        <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
 
           {/* CONTACT INFORMATION */}
-          <div className="rounded-2xl border border-[#8B542E]/30 bg-[#241912] p-8 sm:p-10">
+          <div className="rounded-2xl border border-[#8B542E]/30 bg-[#241912] p-6 sm:p-8">
 
-            <h3 className="mb-6 text-2xl font-bold text-[#F1E7DC]">
+            <h3 className="mb-4 text-xl font-bold text-[#F1E7DC]">
               Let's work together
             </h3>
 
-            <p className="mb-10 leading-8 text-[#B8A89A]">
-            I am interested in software development opportunities, collaborations,  and projects where I can apply my skills, learn from others, and contribute to meaningful digital solutions.
+            <p className="mb-7 text-sm leading-7 text-[#B8A89A]">
+              I am interested in software development opportunities,
+              collaborations, and projects where I can apply my skills,
+              learn from others, and contribute to meaningful digital
+              solutions.
             </p>
 
-            <div className="space-y-7">
+            <div className="space-y-5">
 
               <div>
-                <p className="mb-2 text-sm text-[#C49A72]">
+                <p className="mb-1 text-sm text-[#C49A72]">
                   Email
                 </p>
 
                 <a
-                  href="mailto:YOUR_EMAIL@example.com"
-                  className="break-all text-[#F1E7DC] hover:text-[#C49A72]"
+                  href="mailto:hanaam1629@gmail.com"
+                  className="break-all text-sm text-[#F1E7DC] transition hover:text-[#C49A72]"
                 >
                   hanaam1629@gmail.com
                 </a>
               </div>
 
               <div>
-                <p className="mb-2 text-sm text-[#C49A72]">
+                <p className="mb-1 text-sm text-[#C49A72]">
                   Location
                 </p>
 
-                <p className="text-[#F1E7DC]">
+                <p className="text-sm text-[#F1E7DC]">
                   Ethiopia
                 </p>
               </div>
 
               <div>
-                <p className="mb-2 text-sm text-[#C49A72]">
+                <p className="mb-1 text-sm text-[#C49A72]">
                   Profession
                 </p>
 
-                <p className="text-[#F1E7DC]">
+                <p className="text-sm text-[#F1E7DC]">
                   Full Stack Developer
                 </p>
               </div>
@@ -110,10 +117,11 @@ ${form.message}
           {/* CONTACT FORM */}
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-[#8B542E]/30 bg-[#241912] p-8 sm:p-10"
+            className="rounded-2xl border border-[#8B542E]/30 bg-[#241912] p-6 sm:p-8"
           >
 
-            <div className="mb-6">
+            {/* NAME */}
+            <div className="mb-4">
               <label className="mb-2 block text-sm text-[#C49A72]">
                 Your Name
               </label>
@@ -125,11 +133,12 @@ ${form.message}
                 onChange={handleChange}
                 placeholder="Enter your name"
                 required
-                className="w-full rounded-xl border border-[#8B542E]/30 bg-[#0D0B09] px-5 py-4 text-white outline-none transition focus:border-[#C49A72]"
+                className="w-full rounded-xl border border-[#8B542E]/30 bg-[#0D0B09] px-4 py-3 text-sm text-white outline-none transition focus:border-[#C49A72]"
               />
             </div>
 
-            <div className="mb-6">
+            {/* EMAIL */}
+            <div className="mb-4">
               <label className="mb-2 block text-sm text-[#C49A72]">
                 Your Email
               </label>
@@ -141,11 +150,12 @@ ${form.message}
                 onChange={handleChange}
                 placeholder="Enter your email"
                 required
-                className="w-full rounded-xl border border-[#8B542E]/30 bg-[#0D0B09] px-5 py-4 text-white outline-none transition focus:border-[#C49A72]"
+                className="w-full rounded-xl border border-[#8B542E]/30 bg-[#0D0B09] px-4 py-3 text-sm text-white outline-none transition focus:border-[#C49A72]"
               />
             </div>
 
-            <div className="mb-6">
+            {/* SUBJECT */}
+            <div className="mb-4">
               <label className="mb-2 block text-sm text-[#C49A72]">
                 Subject
               </label>
@@ -157,11 +167,12 @@ ${form.message}
                 onChange={handleChange}
                 placeholder="What is this about?"
                 required
-                className="w-full rounded-xl border border-[#8B542E]/30 bg-[#0D0B09] px-5 py-4 text-white outline-none transition focus:border-[#C49A72]"
+                className="w-full rounded-xl border border-[#8B542E]/30 bg-[#0D0B09] px-4 py-3 text-sm text-white outline-none transition focus:border-[#C49A72]"
               />
             </div>
 
-            <div className="mb-7">
+            {/* MESSAGE */}
+            <div className="mb-5">
               <label className="mb-2 block text-sm text-[#C49A72]">
                 Your Message
               </label>
@@ -171,15 +182,16 @@ ${form.message}
                 value={form.message}
                 onChange={handleChange}
                 placeholder="Write your message..."
-                rows="5"
+                rows="3"
                 required
-                className="w-full resize-y rounded-xl border border-[#8B542E]/30 bg-[#0D0B09] px-5 py-4 text-white outline-none transition focus:border-[#C49A72]"
+                className="w-full resize-y rounded-xl border border-[#8B542E]/30 bg-[#0D0B09] px-4 py-3 text-sm text-white outline-none transition focus:border-[#C49A72]"
               />
             </div>
 
+            {/* SUBMIT BUTTON */}
             <button
               type="submit"
-              className="w-full rounded-full bg-[#8B542E] px-8 py-4 font-semibold text-white transition hover:bg-[#A66A3D]"
+              className="w-full rounded-full bg-[#8B542E] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#A66A3D]"
             >
               Send Message →
             </button>
