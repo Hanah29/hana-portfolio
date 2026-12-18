@@ -134,7 +134,7 @@ function About() {
               href="#contact"
               className="mt-4 inline-block w-fit rounded-full bg-[#8B542E] px-6 py-2 text-xs font-bold text-white transition hover:bg-[#A66A3D]"
             >
-              Let's Talk →
+              Let's Talk 
             </a>
 
           </div>
