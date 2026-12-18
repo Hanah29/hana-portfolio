@@ -1,7 +1,10 @@
 
+import { useState } from "react";
 import profileImage from "../assets/aboutpic.png";
 
 function About() {
+  const [readMore, setReadMore] = useState(false);
+
   return (
     <section
       id="about"
@@ -23,7 +26,7 @@ function About() {
         {/* MAIN CONTENT */}
         <div className="grid items-center gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10">
 
-          {/* LEFT SIDE - IMAGE */}
+          {/* PROFILE IMAGE */}
           <div className="relative mx-auto w-full max-w-[280px] lg:max-w-[320px]">
             <div className="absolute -inset-2 rounded-2xl bg-[#8B542E]/20 blur-xl" />
 
@@ -34,7 +37,7 @@ function About() {
             />
           </div>
 
-          {/* RIGHT SIDE - ABOUT TEXT */}
+          {/* ABOUT TEXT */}
           <div className="flex flex-col justify-center">
 
             <p className="mb-2 text-sm font-bold text-[#C49A72]">
@@ -46,28 +49,44 @@ function About() {
               innovative and user-friendly digital solutions.
             </h3>
 
+            {/* ALWAYS VISIBLE INTRODUCTION */}
             <p className="mb-2 text-sm leading-6 text-[#B8A89A]">
               I graduated with a Bachelor's degree in Software Engineering
               from Debre Berhan University in 2026. I enjoy technology,
               problem-solving, and developing modern web applications.
             </p>
 
-            <p className="mb-2 text-sm leading-6 text-[#B8A89A]">
-              Through academic projects and onsite and remote internships,
-              I gained practical development experience, teamwork,
-              adaptability, and problem-solving skills.
-            </p>
+            {/* ADDITIONAL CONTENT */}
+            {readMore && (
+              <div className="space-y-2">
+                <p className="text-sm leading-6 text-[#B8A89A]">
+                  Through academic projects and onsite and remote internships,
+                  I gained practical development experience, teamwork,
+                  adaptability, and problem-solving skills.
+                </p>
 
-            <p className="mb-2 text-sm leading-6 text-[#B8A89A]">
-              I am currently gaining professional experience at a foreign
-              employment agency while improving my technical skills and
-              pursuing Full-Stack Web Development.
-            </p>
+                <p className="text-sm leading-6 text-[#B8A89A]">
+                  I am currently gaining professional experience at a foreign
+                  employment agency while improving my technical skills and
+                  pursuing Full-Stack Web Development.
+                </p>
 
-            <p className="mb-4 text-sm leading-6 text-[#B8A89A]">
-              My goal is to keep learning, embrace new challenges, and
-              build reliable software that creates meaningful impact.
-            </p>
+                <p className="text-sm leading-6 text-[#B8A89A]">
+                  My goal is to keep learning, embrace new challenges, and
+                  build reliable software that creates meaningful impact.
+                </p>
+              </div>
+            )}
+
+            {/* READ MORE / READ LESS */}
+            <button
+              type="button"
+              onClick={() => setReadMore(!readMore)}
+              aria-expanded={readMore}
+              className="mb-4 mt-2 w-fit text-sm font-bold text-[#C49A72] transition hover:text-[#F1E7DC]"
+            >
+              {readMore ? "Read Less ↑" : "Read More ↓"}
+            </button>
 
             {/* PERSONAL INFORMATION */}
             <div className="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-[#8B542E]/30 pt-3">

@@ -53,7 +53,7 @@ const navLinks = [
           href="#contact"
           className="hidden rounded-full bg-[#8B542E] px-6 py-3 text-sm font-semibold text-white transition duration-300 hover:bg-[#A66A3D] hover:shadow-lg hover:shadow-[#8B542E]/20 lg:block"
         >
-          H M
+          Contact Me
         </a>
 
         {/* MOBILE MENU BUTTON */}
@@ -106,7 +106,7 @@ const navLinks = [
               onClick={closeMenu}
               className="mt-2 rounded-full bg-[#8B542E] px-6 py-3 text-center font-semibold text-white transition hover:bg-[#A66A3D]"
             >
-              Hire Me
+              Contact Me
             </a>
 
           </div>

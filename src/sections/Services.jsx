@@ -79,7 +79,7 @@ function Services() {
                 href="#contact"
                 className="inline-flex w-fit items-center gap-2 rounded-full border border-[#8B542E] px-5 py-2 text-xs font-semibold text-[#C49A72] transition duration-300 hover:bg-[#8B542E] hover:text-white"
               >
-                Learn More
+                Read More
               </a>
 
             </div>
