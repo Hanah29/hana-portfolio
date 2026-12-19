@@ -1,25 +1,59 @@
 
+import { useEffect, useState } from "react";
 import profileImage from "../assets/profile.jpeg";
 
 function Home() {
+  const fullTitle =
+    "Full-Stack Developer | Software Engineering Graduate";
+
+  const [typedTitle, setTypedTitle] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  // TYPING ANIMATION
+  useEffect(() => {
+    let timeout;
+
+    if (!isDeleting && typedTitle === fullTitle) {
+      timeout = setTimeout(() => {
+        setIsDeleting(true);
+      }, 2000);
+    } else if (isDeleting && typedTitle === "") {
+      timeout = setTimeout(() => {
+        setIsDeleting(false);
+      }, 500);
+    } else {
+      timeout = setTimeout(() => {
+        setTypedTitle((current) =>
+          isDeleting
+            ? current.slice(0, -1)
+            : fullTitle.slice(0, current.length + 1)
+        );
+      }, isDeleting ? 30 : 65);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [typedTitle, isDeleting]);
+
   return (
     <section
       id="home"
       className="relative flex min-h-[calc(100vh-80px)] items-center overflow-hidden px-5 pt-20 pb-16 transition-colors duration-300 lg:px-12 lg:pt-22 lg:pb-20"
-      style={{ backgroundColor: "var(--section-bg)" }}
+      style={{ backgroundColor: "var(--section)" }}
     >
       {/* BACKGROUND DECORATION */}
       <div
         className="pointer-events-none absolute -left-40 top-20 h-72 w-72 rounded-full blur-[110px]"
         style={{
-          backgroundColor: "color-mix(in srgb, var(--accent) 20%, transparent)",
+          backgroundColor:
+            "color-mix(in srgb, var(--accent) 20%, transparent)",
         }}
       />
 
       <div
         className="pointer-events-none absolute -right-40 bottom-5 h-80 w-80 rounded-full blur-[120px]"
         style={{
-          backgroundColor: "color-mix(in srgb, var(--accent) 10%, transparent)",
+          backgroundColor:
+            "color-mix(in srgb, var(--accent) 10%, transparent)",
         }}
       />
 
@@ -29,44 +63,49 @@ function Home() {
         {/* LEFT SIDE - INTRODUCTION */}
         <div className="animate-fade-up w-full text-center lg:text-left">
 
+          {/* WELCOME TEXT */}
           <p
             className="mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em]"
             style={{ color: "var(--accent)" }}
           >
             <span
               className="h-px w-7"
-              style={{ backgroundColor: "var(--border-color)" }}
+              style={{ backgroundColor: "var(--border)" }}
             />
             Welcome to my portfolio
             <span
-              className="h-px w-7 bg-current lg:hidden"
-              style={{ backgroundColor: "var(--border-color)" }}
+              className="h-px w-7 lg:hidden"
+              style={{ backgroundColor: "var(--border)" }}
             />
           </p>
 
+          {/* NAME */}
           <h1
-            className="mb-3 text-4xl font-bold leading-tight tracking-tight sm:text-5xl xl:text-6xl"
-            style={{ color: "var(--text-main)" }}
+            className="animate-title-reveal mb-3 text-4xl font-bold leading-tight tracking-tight sm:text-5xl xl:text-6xl"
+            style={{ color: "var(--primary)" }}
           >
             HANA AYALEW
             <span
               className="mt-1 block"
-              style={{ color: "var(--accent-hover)" }}
+              style={{ color: "var(--accent-strong)" }}
             >
               MHIRET
             </span>
           </h1>
 
+          {/* TYPING PROFESSIONAL TITLE */}
           <h2
-            className="mb-4 text-xl font-semibold sm:text-2xl"
+            className="mb-4 min-h-[65px] text-xl font-semibold sm:min-h-[38px] sm:text-2xl"
             style={{ color: "var(--accent)" }}
           >
-            Full-Stack Developer | Software Engineering Graduate
+            {typedTitle}
+            <span className="typing-cursor">|</span>
           </h2>
 
+          {/* DESCRIPTION */}
           <p
             className="mx-auto mb-6 max-w-xl text-sm leading-7 sm:text-base lg:mx-0"
-            style={{ color: "var(--text-secondary)" }}
+            style={{ color: "var(--muted)" }}
           >
             I build modern websites and meaningful digital experiences.
             Turning ideas into functional, beautiful, and user-friendly
@@ -74,7 +113,7 @@ function Home() {
           </p>
 
           {/* SOCIAL MEDIA ICONS */}
-          <div className="mb-7 flex items-center justify-center gap-4 lg:justify-start">
+          <div className="animate-fade-delayed mb-7 flex items-center justify-center gap-4 lg:justify-start">
 
             {/* GITHUB */}
             <a
@@ -83,7 +122,7 @@ function Home() {
               rel="noreferrer"
               aria-label="GitHub"
               className="flex h-11 w-11 items-center justify-center rounded-full border-2 text-[var(--accent)] transition duration-300 hover:-translate-y-1 hover:bg-[var(--accent)] hover:text-white"
-              style={{ borderColor: "var(--border-color)" }}
+              style={{ borderColor: "var(--border)" }}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -102,7 +141,7 @@ function Home() {
               rel="noreferrer"
               aria-label="LinkedIn"
               className="flex h-11 w-11 items-center justify-center rounded-full border-2 text-[var(--accent)] transition duration-300 hover:-translate-y-1 hover:bg-[var(--accent)] hover:text-white"
-              style={{ borderColor: "var(--border-color)" }}
+              style={{ borderColor: "var(--border)" }}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -121,7 +160,7 @@ function Home() {
               rel="noreferrer"
               aria-label="Telegram"
               className="flex h-11 w-11 items-center justify-center rounded-full border-2 text-[var(--accent)] transition duration-300 hover:-translate-y-1 hover:bg-[var(--accent)] hover:text-white"
-              style={{ borderColor: "var(--border-color)" }}
+              style={{ borderColor: "var(--border)" }}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -136,14 +175,15 @@ function Home() {
           </div>
 
           {/* DOWNLOAD CV BUTTON */}
-          <div className="flex justify-center lg:justify-start">
+          <div className="animate-fade-delayed flex justify-center lg:justify-start">
             <a
               href="/Hana-Ayalew-CV.pdf"
               download
               className="inline-flex items-center gap-2 rounded-lg px-8 py-3 text-sm font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:opacity-90"
               style={{
-                backgroundColor: "var(--accent)",
-                boxShadow: "0 10px 25px color-mix(in srgb, var(--accent) 20%, transparent)",
+                backgroundColor: "var(--button)",
+                boxShadow:
+                  "0 10px 25px color-mix(in srgb, var(--accent) 20%, transparent)",
               }}
             >
               Download My CV
@@ -152,66 +192,42 @@ function Home() {
 
         </div>
 
-        {/* RIGHT SIDE - PROFILE IMAGE */}
-        <div className="animate-float relative mx-auto w-full max-w-xs sm:max-w-sm lg:max-w-md">
+        {/* RIGHT SIDE - ORGANIC PROFILE IMAGE FRAME */}
+        <div className="animate-image-float relative mx-auto w-full max-w-xs sm:max-w-sm lg:max-w-md">
 
-          {/* OUTER GLOW */}
+          {/* SOFT BACKGROUND SHAPE */}
           <div
-            className="absolute inset-4 rounded-[2rem] blur-3xl"
+            className="absolute inset-2 rotate-[-8deg]"
             style={{
-              backgroundColor: "color-mix(in srgb, var(--accent) 30%, transparent)",
+              borderRadius: "48% 52% 55% 45% / 43% 44% 56% 57%",
+              backgroundColor:
+                "color-mix(in srgb, var(--accent) 15%, var(--section))",
             }}
           />
 
-          {/* IMAGE FRAME */}
+          {/* OUTER ORGANIC BORDER */}
           <div
-            className="relative rounded-[2rem] border p-2.5 shadow-2xl"
+            className="absolute inset-0 rotate-[-8deg] border-2"
             style={{
-              borderColor: "color-mix(in srgb, var(--border-color) 40%, transparent)",
-              backgroundColor: "var(--card-bg)",
-              boxShadow: "0 25px 50px rgba(0,0,0,0.25)",
-            }}
-          >
-            <div className="overflow-hidden rounded-[1.5rem]">
-              <img
-                src={profileImage}
-                alt="Hana Ayalew Mhiret - Full Stack Developer"
-                className="h-[300px] w-full object-cover object-center sm:h-[380px] lg:h-[420px]"
-              />
-            </div>
-          </div>
-
-          {/* DECORATIVE LABEL */}
-          <div
-            className="absolute -bottom-4 left-2 rounded-xl border px-4 py-3 shadow-xl sm:-left-6"
-            style={{
-              borderColor: "color-mix(in srgb, var(--border-color) 40%, transparent)",
-              backgroundColor: "var(--card-bg)",
-            }}
-          >
-            <p
-              className="text-xs font-semibold"
-              style={{ color: "var(--text-main)" }}
-            >
-              Full Stack Developer
-            </p>
-
-            <p
-              className="mt-1 text-[10px]"
-              style={{ color: "var(--accent)" }}
-            >
-              Creative · Passionate · Innovative
-            </p>
-          </div>
-
-          {/* TOP DECORATION */}
-          <div
-            className="absolute -right-2 -top-3 h-12 w-12 rounded-xl border backdrop-blur-md sm:-right-4"
-            style={{
-              borderColor: "color-mix(in srgb, var(--accent) 40%, transparent)",
-              backgroundColor: "color-mix(in srgb, var(--accent) 25%, transparent)",
+              borderRadius: "48% 52% 55% 45% / 43% 44% 56% 57%",
+              borderColor: "var(--border)",
             }}
           />
+
+          {/* PROFILE IMAGE */}
+          <div
+            className="relative aspect-square w-full overflow-hidden"
+            style={{
+              borderRadius: "46% 54% 52% 48% / 48% 42% 58% 52%",
+              backgroundColor: "var(--card)",
+            }}
+          >
+            <img
+              src={profileImage}
+              alt="Hana Ayalew Mhiret - Full Stack Developer"
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
 
         </div>
 

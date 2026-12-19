@@ -3,6 +3,7 @@ import { useState } from "react";
 
 function Navbar({ theme, toggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeLink, setActiveLink] = useState("#home");
 
   const navLinks = [
     { name: "Home", href: "#home" },
@@ -11,38 +12,57 @@ function Navbar({ theme, toggleTheme }) {
     { name: "Projects", href: "#projects" },
     { name: "Experience", href: "#experience" },
     { name: "Services", href: "#services" },
-  
   ];
 
-  const closeMenu = () => {
+  const closeMenu = (href) => {
     setMenuOpen(false);
+    if (href) setActiveLink(href);
   };
 
   return (
-    <header className="fixed left-0 top-0 z-50 w-full border-b border-border/30 bg-section/95 backdrop-blur-lg">
+    <header className="navbar-entrance fixed left-0 top-0 z-50 w-full border-b border-border/30 bg-section/95 backdrop-blur-lg">
 
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
 
         {/* LOGO */}
         <a
           href="#home"
-          onClick={closeMenu}
-          className="text-2xl font-bold tracking-wider text-primary"
+          onClick={() => closeMenu("#home")}
+          className="navbar-logo text-2xl font-bold tracking-wider text-primary"
         >
           HANA<span className="text-accent">.</span>
         </a>
 
         {/* DESKTOP NAVIGATION */}
         <div className="hidden items-center gap-6 lg:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-sm font-medium text-muted transition duration-300 hover:text-accent"
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link, index) => {
+            const isActive = activeLink === link.href;
+
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={() => setActiveLink(link.href)}
+                style={{ animationDelay: `${index * 100}ms` }}
+                className={`navbar-link group relative py-2 text-sm font-medium transition-colors duration-300 ${
+                  isActive
+                    ? "text-accent"
+                    : "text-muted hover:text-accent"
+                }`}
+              >
+                {link.name}
+
+                {/* UNDERLINE */}
+                <span
+                  className={`absolute bottom-0 left-0 h-[2px] rounded-full bg-accent transition-all duration-300 ease-out ${
+                    isActive
+                      ? "w-full"
+                      : "w-0 group-hover:w-full"
+                  }`}
+                />
+              </a>
+            );
+          })}
         </div>
 
         {/* RIGHT SIDE BUTTONS */}
@@ -62,7 +82,7 @@ function Navbar({ theme, toggleTheme }) {
                 ? "Switch to light mode"
                 : "Switch to dark mode"
             }
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-accent transition duration-300 hover:bg-button hover:text-white"
+            className="navbar-theme-button flex h-10 w-10 items-center justify-center rounded-full border border-border text-accent transition duration-300 hover:bg-button hover:text-white"
           >
             {theme === "dark" ? (
               /* SUN ICON */
@@ -100,32 +120,34 @@ function Navbar({ theme, toggleTheme }) {
           {/* CONTACT BUTTON */}
           <a
             href="#contact"
-            className="hidden rounded-full bg-button px-6 py-3 text-sm font-semibold text-white transition duration-300 hover:bg-button-hover lg:block"
+            onClick={() => closeMenu("#contact")}
+            className="navbar-contact hidden rounded-full bg-button px-6 py-3 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-button-hover lg:block"
           >
             Contact Me
           </a>
 
           {/* MOBILE MENU BUTTON */}
           <button
+            type="button"
             onClick={() => setMenuOpen(!menuOpen)}
             className="flex flex-col gap-1.5 rounded-lg p-2 text-primary lg:hidden"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
           >
             <span
-              className={`h-0.5 w-6 bg-current transition-all ${
+              className={`h-0.5 w-6 bg-current transition-all duration-300 ${
                 menuOpen ? "translate-y-2 rotate-45" : ""
               }`}
             />
 
             <span
-              className={`h-0.5 w-6 bg-current transition-all ${
+              className={`h-0.5 w-6 bg-current transition-all duration-300 ${
                 menuOpen ? "opacity-0" : ""
               }`}
             />
 
             <span
-              className={`h-0.5 w-6 bg-current transition-all ${
+              className={`h-0.5 w-6 bg-current transition-all duration-300 ${
                 menuOpen ? "-translate-y-2 -rotate-45" : ""
               }`}
             />
@@ -136,25 +158,34 @@ function Navbar({ theme, toggleTheme }) {
 
       {/* MOBILE NAVIGATION */}
       {menuOpen && (
-        <div className="border-t border-border/30 bg-section px-6 py-6 lg:hidden">
+        <div className="navbar-mobile-menu border-t border-border/30 bg-section px-6 py-6 lg:hidden">
 
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-4">
 
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={closeMenu}
-                className="text-base font-medium text-muted transition hover:text-accent"
-              >
-                {link.name}
-              </a>
-            ))}
+            {navLinks.map((link, index) => {
+              const isActive = activeLink === link.href;
+
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => closeMenu(link.href)}
+                  style={{ animationDelay: `${index * 70}ms` }}
+                  className={`navbar-mobile-link w-fit border-b-2 py-1 text-base font-medium transition-colors duration-300 ${
+                    isActive
+                      ? "border-accent text-accent"
+                      : "border-transparent text-muted hover:border-accent hover:text-accent"
+                  }`}
+                >
+                  {link.name}
+                </a>
+              );
+            })}
 
             <a
               href="#contact"
-              onClick={closeMenu}
-              className="mt-2 rounded-full bg-button px-6 py-3 text-center font-semibold text-white transition hover:bg-button-hover"
+              onClick={() => closeMenu("#contact")}
+              className="navbar-contact mt-2 rounded-full bg-button px-6 py-3 text-center font-semibold text-white transition duration-300 hover:bg-button-hover"
             >
               Contact Me
             </a>

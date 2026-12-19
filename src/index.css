@@ -1,7 +1,10 @@
 
 @import "tailwindcss";
 
-/* THEME COLORS */
+/* =================================
+   THEME COLORS
+================================= */
+
 @theme {
   --color-page: var(--page);
   --color-section: var(--section);
@@ -17,7 +20,10 @@
   --color-gradient-start: var(--gradient-start);
 }
 
-/* DARK MODE */
+/* =================================
+   DARK MODE
+================================= */
+
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -36,7 +42,10 @@
   --gradient-start: #4C280D;
 }
 
-/* LIGHT MODE */
+/* =================================
+   LIGHT MODE
+================================= */
+
 :root[data-theme="light"] {
   color-scheme: light;
 
@@ -54,6 +63,10 @@
   --gradient-start: #E6C59D;
 }
 
+/* =================================
+   GLOBAL STYLES
+================================= */
+
 * {
   box-sizing: border-box;
 }
@@ -68,7 +81,9 @@ body {
   background: var(--page);
   color: var(--primary);
   font-family: Arial, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 button,
@@ -81,7 +96,10 @@ a {
   color: #FFFFFF;
 }
 
-/* CUSTOM ANIMATIONS */
+/* =================================
+   FADE UP ANIMATION
+================================= */
+
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -94,25 +112,92 @@ a {
   }
 }
 
-@keyframes float {
-  0%, 100% {
+.animate-fade-up {
+  animation: fadeUp 0.9s ease-out both;
+}
+
+/* =================================
+   TITLE REVEAL ANIMATION
+================================= */
+
+@keyframes titleReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(25px);
+    filter: blur(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-title-reveal {
+  animation: titleReveal 1.2s ease-out both;
+}
+
+/* =================================
+   TYPING CURSOR ANIMATION
+================================= */
+
+.typing-cursor {
+  display: inline-block;
+  margin-left: 3px;
+  font-weight: 400;
+  animation: cursorBlink 0.7s steps(2, start) infinite;
+}
+
+@keyframes cursorBlink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* =================================
+   PROFILE IMAGE FLOAT ANIMATION
+================================= */
+
+@keyframes imageFloat {
+  0%,
+  100% {
     transform: translateY(0);
   }
 
   50% {
-    transform: translateY(-12px);
+    transform: translateY(-15px);
   }
 }
 
-.animate-fade-up {
-  animation: fadeUp 0.8s ease-out both;
+.animate-image-float {
+  animation: imageFloat 4s ease-in-out infinite;
 }
 
-.animate-float {
-  animation: float 4s ease-in-out infinite;
+/* =================================
+   SOCIAL ICONS AND BUTTON ANIMATION
+================================= */
+
+@keyframes fadeDelayed {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* REDUCED MOTION ACCESSIBILITY */
+.animate-fade-delayed {
+  animation: fadeDelayed 1s ease-out 0.7s both;
+}
+
+/* =================================
+   ACCESSIBILITY - REDUCED MOTION
+================================= */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -121,5 +206,147 @@ a {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* =================================
+   NAVBAR ENTRANCE ANIMATION
+================================= */
+
+@keyframes navbarSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar-entrance {
+  animation: navbarSlideDown 0.8s ease-out both;
+}
+
+/* =================================
+   NAVBAR LOGO ANIMATION
+================================= */
+
+@keyframes logoReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.navbar-logo {
+  animation: logoReveal 0.9s ease-out both;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.navbar-logo:hover {
+  transform: scale(1.05);
+}
+
+/* =================================
+   NAVIGATION LINKS ANIMATION
+================================= */
+
+@keyframes navLinkReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar-link {
+  animation: navLinkReveal 0.6s ease-out both;
+}
+
+/* =================================
+   THEME BUTTON ANIMATION
+================================= */
+
+.navbar-theme-button {
+  transition:
+    transform 0.4s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.navbar-theme-button:hover {
+  transform: rotate(25deg) scale(1.08);
+}
+
+/* =================================
+   CONTACT BUTTON ANIMATION
+================================= */
+
+.navbar-contact {
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.navbar-contact:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px
+    color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* =================================
+   MOBILE MENU ANIMATION
+================================= */
+
+@keyframes mobileMenuReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar-mobile-menu {
+  animation: mobileMenuReveal 0.35s ease-out both;
+}
+
+.navbar-mobile-link {
+  animation: mobileMenuReveal 0.45s ease-out both;
+}
+
+/* =================================
+   REDUCED MOTION ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-entrance,
+  .navbar-logo,
+  .navbar-link,
+  .navbar-mobile-menu,
+  .navbar-mobile-link {
+    animation: none !important;
+  }
+
+  .navbar-theme-button,
+  .navbar-contact {
+    transition: none !important;
   }
 }
