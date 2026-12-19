@@ -46,7 +46,7 @@ const skillGroups = [
 ];
 
 function SkillIcon({ type }) {
-  const iconClass = "h-10 w-10 text-[#C49A72]";
+  const iconClass = "h-10 w-10 text-accent";
 
   if (type === "code") {
     return (
@@ -156,25 +156,29 @@ function Skills() {
   return (
     <section
       id="skills"
-      className="flex min-h-[calc(100vh-80px)] items-center bg-[#0D0B09] px-5 py-10 lg:px-12 lg:py-12"
+      className="flex min-h-[calc(100vh-80px)] items-center bg-page px-5 py-10 transition-colors duration-300 lg:px-12 lg:py-12"
     >
       <div className="mx-auto w-full max-w-7xl">
 
         {/* SECTION HEADING */}
         <div className="mb-8 text-center">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-[#C49A72]">
+
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
             WHAT I WORK WITH
           </p>
 
-          <h2 className="text-3xl font-bold text-[#F1E7DC] sm:text-4xl">
+          <h2 className="text-3xl font-bold text-primary sm:text-4xl">
             Skills &{" "}
-            <span className="text-[#A66A3D]">Technologies</span>
+            <span className="text-accent-strong">
+              Technologies
+            </span>
           </h2>
 
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-[#B8A89A]">
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-muted">
             A combination of technical expertise, digital tools,
             and professional abilities.
           </p>
+
         </div>
 
         {/* SKILL CARDS WITH SIDE ARROWS */}
@@ -185,7 +189,7 @@ function Skills() {
             type="button"
             onClick={() => moveSlider(-1)}
             aria-label="Previous skill card"
-            className="shrink-0 text-3xl font-light text-[#C49A72] transition hover:scale-125 hover:text-[#F1E7DC]"
+            className="shrink-0 text-3xl font-light text-accent transition hover:scale-125 hover:text-primary"
           >
             &lt;
           </button>
@@ -195,27 +199,31 @@ function Skills() {
             ref={sliderRef}
             className="flex min-w-0 flex-1 snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
+
             {skillGroups.map((group) => (
               <div
                 key={group.title}
-                className="min-h-[190px] w-full shrink-0 snap-start rounded-2xl border border-[#8B542E]/30 bg-[#17110D] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#C49A72]/60 hover:bg-[#241912] sm:w-[48%] lg:w-[calc((100%-2.5rem)/3)]"
+                className="min-h-[190px] w-full shrink-0 snap-start rounded-2xl border border-border/30 bg-card p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/60 sm:w-[48%] lg:w-[calc((100%-2.5rem)/3)]"
               >
+
                 {/* ICON */}
                 <div className="mb-4">
                   <SkillIcon type={group.icon} />
                 </div>
 
                 {/* CATEGORY TITLE */}
-                <h3 className="mb-2 text-base font-bold text-[#F1E7DC] sm:text-lg">
+                <h3 className="mb-2 text-base font-bold text-primary sm:text-lg">
                   {group.title}
                 </h3>
 
                 {/* SKILLS */}
-                <p className="text-sm leading-6 text-[#B8A89A]">
+                <p className="text-sm leading-6 text-muted">
                   {group.skills.join(", ")}
                 </p>
+
               </div>
             ))}
+
           </div>
 
           {/* RIGHT ARROW */}
@@ -223,14 +231,14 @@ function Skills() {
             type="button"
             onClick={() => moveSlider(1)}
             aria-label="Next skill card"
-            className="shrink-0 text-3xl font-light text-[#C49A72] transition hover:scale-125 hover:text-[#F1E7DC]"
+            className="shrink-0 text-3xl font-light text-accent transition hover:scale-125 hover:text-primary"
           >
             &gt;
           </button>
 
         </div>
 
-        <p className="mt-3 text-center text-xs text-[#8F7D6E]">
+        <p className="mt-3 text-center text-xs text-muted">
           Use the arrows or swipe to explore all skill categories.
         </p>
 

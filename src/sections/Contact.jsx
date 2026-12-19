@@ -38,21 +38,21 @@ ${form.message}
   return (
     <section
       id="contact"
-      className="flex min-h-[calc(100vh-80px)] items-center bg-[#0D0B09] px-5 py-3 lg:px-12 lg:py-4"
+      className="flex min-h-[calc(100vh-80px)] items-center bg-page px-5 py-3 text-primary transition-colors duration-300 lg:px-12 lg:py-4"
     >
       <div className="mx-auto w-full max-w-7xl">
 
         {/* SECTION HEADING */}
         <div className="mb-3 text-center">
-          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.3em] text-[#C49A72]">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
             Get in touch
           </p>
 
-          <h2 className="text-2xl font-bold text-[#F1E7DC] sm:text-3xl">
-            Contact <span className="text-[#A66A3D]">Me</span>
+          <h2 className="text-2xl font-bold text-primary sm:text-3xl">
+            Contact <span className="text-accent-strong">Me</span>
           </h2>
 
-          <p className="mx-auto mt-2 max-w-xl text-xs text-[#B8A89A] sm:text-sm">
+          <p className="mx-auto mt-2 max-w-xl text-xs text-muted sm:text-sm">
             Have a project or an opportunity? I'd love to hear from you.
           </p>
         </div>
@@ -61,13 +61,13 @@ ${form.message}
         <div className="grid items-stretch gap-5 lg:grid-cols-2 lg:gap-7">
 
           {/* CONTACT INFORMATION */}
-          <div className="flex flex-col justify-center rounded-2xl border border-[#8B542E]/30 bg-[#241912] p-4 sm:p-5">
+          <div className="flex flex-col justify-center rounded-2xl border border-border/30 bg-card p-4 transition-colors duration-300 sm:p-5">
 
-            <h3 className="mb-3 text-lg font-bold text-[#F1E7DC]">
+            <h3 className="mb-3 text-lg font-bold text-primary">
               Let's work together
             </h3>
 
-            <p className="mb-3 text-sm leading-5 text-[#B8A89A]">
+            <p className="mb-3 text-sm leading-5 text-muted">
               I am interested in software development opportunities,
               collaborations, and projects where I can apply my skills,
               learn from others, and contribute to meaningful digital
@@ -77,34 +77,34 @@ ${form.message}
             <div className="space-y-3">
 
               <div>
-                <p className="mb-1 text-xs font-semibold text-[#C49A72]">
+                <p className="mb-1 text-xs font-semibold text-accent">
                   Email
                 </p>
 
                 <a
                   href="mailto:hanaam1629@gmail.com"
-                  className="break-all text-sm text-[#F1E7DC] transition hover:text-[#C49A72]"
+                  className="break-all text-sm text-primary transition hover:text-accent"
                 >
                   hanaam1629@gmail.com
                 </a>
               </div>
 
               <div>
-                <p className="mb-1 text-xs font-semibold text-[#C49A72]">
+                <p className="mb-1 text-xs font-semibold text-accent">
                   Location
                 </p>
 
-                <p className="text-sm text-[#F1E7DC]">
+                <p className="text-sm text-primary">
                   Ethiopia
                 </p>
               </div>
 
               <div>
-                <p className="mb-1 text-xs font-semibold text-[#C49A72]">
+                <p className="mb-1 text-xs font-semibold text-accent">
                   Profession
                 </p>
 
-                <p className="text-sm text-[#F1E7DC]">
+                <p className="text-sm text-primary">
                   Full Stack Developer
                 </p>
               </div>
@@ -115,12 +115,12 @@ ${form.message}
           {/* CONTACT FORM */}
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-[#8B542E]/30 bg-[#241912] p-5 sm:p-6"
+            className="rounded-2xl border border-border/30 bg-card p-5 transition-colors duration-300 sm:p-6"
           >
 
             {/* NAME */}
             <div className="mb-2">
-              <label className="mb-1.5 block text-xs font-semibold text-[#C49A72]">
+              <label className="mb-1.5 block text-xs font-semibold text-accent">
                 Your Name
               </label>
 
@@ -131,13 +131,13 @@ ${form.message}
                 onChange={handleChange}
                 placeholder="Enter your name"
                 required
-                className="w-full rounded-lg border border-[#8B542E]/30 bg-[#0D0B09] px-3 py-2 text-xs text-white outline-none transition focus:border-[#C49A72]"
+                className="w-full rounded-lg border border-border/30 bg-input px-3 py-2 text-xs text-primary outline-none transition placeholder:text-muted focus:border-accent"
               />
             </div>
 
             {/* EMAIL */}
             <div className="mb-3">
-              <label className="mb-1.5 block text-xs font-semibold text-[#C49A72]">
+              <label className="mb-1.5 block text-xs font-semibold text-accent">
                 Your Email
               </label>
 
@@ -148,13 +148,13 @@ ${form.message}
                 onChange={handleChange}
                 placeholder="Enter your email"
                 required
-                className="w-full rounded-lg border border-[#8B542E]/30 bg-[#0D0B09] px-4 py-2.5 text-sm text-white outline-none transition focus:border-[#C49A72]"
+                className="w-full rounded-lg border border-border/30 bg-input px-4 py-2.5 text-sm text-primary outline-none transition placeholder:text-muted focus:border-accent"
               />
             </div>
 
             {/* SUBJECT */}
             <div className="mb-3">
-              <label className="mb-1.5 block text-xs font-semibold text-[#C49A72]">
+              <label className="mb-1.5 block text-xs font-semibold text-accent">
                 Subject
               </label>
 
@@ -165,13 +165,13 @@ ${form.message}
                 onChange={handleChange}
                 placeholder="What is this about?"
                 required
-                className="w-full rounded-lg border border-[#8B542E]/30 bg-[#0D0B09] px-4 py-2.5 text-sm text-white outline-none transition focus:border-[#C49A72]"
+                className="w-full rounded-lg border border-border/30 bg-input px-4 py-2.5 text-sm text-primary outline-none transition placeholder:text-muted focus:border-accent"
               />
             </div>
 
             {/* MESSAGE */}
             <div className="mb-2">
-              <label className="mb-1.5 block text-xs font-semibold text-[#C49A72]">
+              <label className="mb-1.5 block text-xs font-semibold text-accent">
                 Your Message
               </label>
 
@@ -182,14 +182,14 @@ ${form.message}
                 placeholder="Write your message..."
                 rows="2"
                 required
-                className="w-full resize-y rounded-lg border border-[#8B542E]/30 bg-[#0D0B09] px-4 py-2.5 text-sm text-white outline-none transition focus:border-[#C49A72]"
+                className="w-full resize-y rounded-lg border border-border/30 bg-input px-4 py-2.5 text-sm text-primary outline-none transition placeholder:text-muted focus:border-accent"
               />
             </div>
 
             {/* SUBMIT BUTTON */}
             <button
               type="submit"
-              className="w-full rounded-full bg-[#8B542E] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[#A66A3D]"
+              className="w-full rounded-full bg-button px-5 py-2 text-xs font-semibold text-white transition hover:bg-button-hover"
             >
               Send Message →
             </button>

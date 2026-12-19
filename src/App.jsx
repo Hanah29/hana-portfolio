@@ -1,4 +1,6 @@
 
+import { useEffect, useState } from "react";
+
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
@@ -11,10 +13,25 @@ import Services from "./sections/Services";
 import Contact from "./sections/Contact";
 
 function App() {
-  return (
-    <div className="min-h-screen bg-[#0D0B09]">
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem("portfolio-theme") || "dark";
+  });
 
-      <Navbar />
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((currentTheme) =>
+      currentTheme === "dark" ? "light" : "dark"
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-page text-primary transition-colors duration-300">
+
+      <Navbar theme={theme} toggleTheme={toggleTheme} />
 
       <main>
         <Home />

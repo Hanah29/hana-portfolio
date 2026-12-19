@@ -46,40 +46,42 @@ function Experience() {
   return (
     <section
       id="experience"
-      className="bg-[#0D0B09] px-5 py-16 lg:px-12 lg:py-20"
+      className="bg-page px-5 py-12 transition-colors duration-300 lg:px-12 lg:py-16"
     >
       <div className="mx-auto max-w-6xl">
 
         {/* SECTION HEADING */}
-        <div className="mb-14 text-center">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-[#C49A72]">
+        <div className="mb-10 text-center">
+
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-accent">
             My journey
           </p>
 
-          <h2 className="text-3xl font-bold text-[#F1E7DC] sm:text-4xl">
+          <h2 className="text-2xl font-bold text-primary sm:text-3xl">
             Experience &{" "}
-            <span className="text-[#A66A3D]">Education</span>
+            <span className="text-accent-strong">Education</span>
           </h2>
 
-          <p className="mx-auto mt-3 max-w-xl text-sm text-[#B8A89A]">
+          <p className="mx-auto mt-2 max-w-xl text-xs text-muted sm:text-sm">
             My academic background, professional experience, and continuous
             development journey.
           </p>
+
         </div>
 
         {/* TIMELINE */}
         <div className="relative">
 
           {/* CENTER VERTICAL LINE */}
-          <div className="absolute bottom-4 left-[11px] top-4 w-[2px] bg-[#8B542E]/60 lg:left-1/2 lg:-translate-x-1/2" />
+          <div className="absolute bottom-4 left-[11px] top-4 w-[2px] bg-border/60 lg:left-1/2 lg:-translate-x-1/2" />
 
           {journey.map((item, index) => (
             <div
               key={item.type}
-              className="relative mb-10 grid grid-cols-[24px_1fr] items-center gap-4 last:mb-0 lg:grid-cols-[1fr_32px_1fr] lg:gap-5"
+              className="relative mb-7 grid grid-cols-[24px_1fr] items-center gap-3 last:mb-0 lg:grid-cols-[1fr_32px_1fr] lg:gap-4"
             >
 
-              {/* LEFT CARD - EVEN ITEMS */}
+              {/* EXPERIENCE CARD */}
               <div
                 className={`col-start-2 lg:row-start-1 ${
                   index % 2 === 0
@@ -87,35 +89,42 @@ function Experience() {
                     : "lg:col-start-3"
                 }`}
               >
-                <div className="rounded-2xl border border-[#8B542E]/40 bg-[#241912] p-5 shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-[#C49A72]/70 sm:p-6">
 
-                  <div className="mb-3 flex flex-wrap justify-between gap-2 lg:justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#C49A72]">
+                <div className="rounded-2xl border border-border/40 bg-card p-4 shadow-lg transition duration-300 hover:-translate-y-1 hover:border-accent/70 sm:p-5">
+
+                  {/* TYPE AND DATE */}
+                  <div className="mb-2 flex flex-wrap justify-between gap-2">
+
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-accent sm:text-xs">
                       {item.type}
                     </span>
 
-                    <span className="text-xs text-[#B8A89A]">
+                    <span className="text-[10px] text-muted sm:text-xs">
                       {item.period}
                     </span>
+
                   </div>
 
-                  <h3 className="mb-2 text-base font-bold leading-6 text-[#F1E7DC] sm:text-lg">
+                  {/* TITLE */}
+                  <h3 className="mb-1.5 text-sm font-bold leading-5 text-primary sm:text-base">
                     {item.title}
                   </h3>
 
-                  <p className="mb-3 text-sm font-semibold text-[#C49A72]">
+                  {/* ORGANIZATION */}
+                  <p className="mb-2 text-xs font-semibold text-accent sm:text-sm">
                     {item.organization}
                   </p>
 
-                  <p className="text-sm leading-6 text-[#B8A89A]">
+                  {/* DESCRIPTION */}
+                  <p className="text-xs leading-5 text-muted sm:text-[13px]">
                     {item.description}
                   </p>
 
                 </div>
               </div>
 
-              {/* CENTER TIMELINE DOT */}
-              <div className="absolute left-[4px] top-6 z-10 h-4 w-4 rounded-full border-[3px] border-[#0D0B09] bg-[#C49A72] shadow-[0_0_12px_#8B542E] lg:relative lg:left-auto lg:top-auto lg:col-start-2 lg:row-start-1 lg:mx-auto lg:h-5 lg:w-5" />
+              {/* TIMELINE DOT */}
+              <div className="absolute left-[4px] top-5 z-10 h-4 w-4 rounded-full border-[3px] border-page bg-accent shadow-[0_0_12px_var(--border)] lg:relative lg:left-auto lg:top-auto lg:col-start-2 lg:row-start-1 lg:mx-auto lg:h-5 lg:w-5" />
 
             </div>
           ))}
