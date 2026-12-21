@@ -1,8 +1,10 @@
-
 import { useEffect, useState } from "react";
-import profileImage from "../assets/profile.jpeg";
+import profileImage from "../assets/profile.png";
+import useScrollReveal from "../hooks/useScrollReveal";
 
 function Home() {
+  const sectionRef = useScrollReveal();
+
   const fullTitle =
     "Full-Stack Developer | Software Engineering Graduate";
 
@@ -36,6 +38,7 @@ function Home() {
 
   return (
     <section
+      ref={sectionRef}
       id="home"
       className="relative flex min-h-[calc(100vh-80px)] items-center overflow-hidden px-5 pt-20 pb-16 transition-colors duration-300 lg:px-12 lg:pt-22 lg:pb-20"
       style={{ backgroundColor: "var(--section)" }}

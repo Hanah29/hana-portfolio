@@ -1,5 +1,5 @@
-
 import { useRef } from "react";
+import useScrollReveal from "../hooks/useScrollReveal";
 
 const skillGroups = [
   {
@@ -134,6 +134,7 @@ function SkillIcon({ type }) {
 
 function Skills() {
   const sliderRef = useRef(null);
+  const sectionRef = useScrollReveal();
 
   const moveSlider = (direction) => {
     const slider = sliderRef.current;
@@ -155,13 +156,14 @@ function Skills() {
 
   return (
     <section
+      ref={sectionRef}
       id="skills"
-      className="flex min-h-[calc(100vh-80px)] items-center bg-page px-5 py-10 transition-colors duration-300 lg:px-12 lg:py-12"
+      className="skills-section flex min-h-[calc(100vh-80px)] items-center bg-page px-5 py-10 transition-colors duration-300 lg:px-12 lg:py-12"
     >
       <div className="mx-auto w-full max-w-7xl">
 
         {/* SECTION HEADING */}
-        <div className="mb-8 text-center">
+        <div className="skills-heading mb-8 text-center">
 
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
             WHAT I WORK WITH
@@ -182,7 +184,7 @@ function Skills() {
         </div>
 
         {/* SKILL CARDS WITH SIDE ARROWS */}
-        <div className="flex items-center gap-3 sm:gap-5">
+        <div className="skills-slider flex items-center gap-3 sm:gap-5">
 
           {/* LEFT ARROW */}
           <button
@@ -200,10 +202,11 @@ function Skills() {
             className="flex min-w-0 flex-1 snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
 
-            {skillGroups.map((group) => (
+            {skillGroups.map((group, index) => (
               <div
                 key={group.title}
-                className="min-h-[190px] w-full shrink-0 snap-start rounded-2xl border border-border/30 bg-card p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/60 sm:w-[48%] lg:w-[calc((100%-2.5rem)/3)]"
+                style={{ "--card-index": index }}
+                className="skill-card min-h-[190px] w-full shrink-0 snap-start rounded-2xl border border-border/30 bg-card p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/60 sm:w-[48%] lg:w-[calc((100%-2.5rem)/3)]"
               >
 
                 {/* ICON */}
@@ -238,7 +241,7 @@ function Skills() {
 
         </div>
 
-        <p className="mt-3 text-center text-xs text-muted">
+        <p className="skills-hint mt-3 text-center text-xs text-muted">
           Use the arrows or swipe to explore all skill categories.
         </p>
 

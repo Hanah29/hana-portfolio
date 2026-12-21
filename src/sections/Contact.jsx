@@ -1,7 +1,9 @@
-
 import { useState } from "react";
+import useScrollReveal from "../hooks/useScrollReveal";
 
 function Contact() {
+  const sectionRef = useScrollReveal();
+
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -37,13 +39,14 @@ ${form.message}
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
-      className="flex min-h-[calc(100vh-80px)] items-center bg-page px-5 py-3 text-primary transition-colors duration-300 lg:px-12 lg:py-4"
+      className="contact-section flex min-h-[calc(100vh-80px)] items-center bg-page px-5 py-3 text-primary transition-colors duration-300 lg:px-12 lg:py-4"
     >
       <div className="mx-auto w-full max-w-7xl">
 
         {/* SECTION HEADING */}
-        <div className="mb-3 text-center">
+        <div className="contact-heading mb-3 text-center">
           <p className="mb-1 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
             Get in touch
           </p>
@@ -61,7 +64,7 @@ ${form.message}
         <div className="grid items-stretch gap-5 lg:grid-cols-2 lg:gap-7">
 
           {/* CONTACT INFORMATION */}
-          <div className="flex flex-col justify-center rounded-2xl border border-border/30 bg-card p-4 transition-colors duration-300 sm:p-5">
+          <div className="contact-info flex flex-col justify-center rounded-2xl border border-border/30 bg-card p-4 transition-colors duration-300 sm:p-5">
 
             <h3 className="mb-3 text-lg font-bold text-primary">
               Let's work together
@@ -115,7 +118,7 @@ ${form.message}
           {/* CONTACT FORM */}
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-border/30 bg-card p-5 transition-colors duration-300 sm:p-6"
+            className="contact-form rounded-2xl border border-border/30 bg-card p-5 transition-colors duration-300 sm:p-6"
           >
 
             {/* NAME */}
@@ -195,7 +198,6 @@ ${form.message}
             </button>
 
           </form>
-
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import useScrollReveal from "../hooks/useScrollReveal";
 
 const services = [
   {
@@ -27,15 +28,18 @@ const services = [
 ];
 
 function Services() {
+  const sectionRef = useScrollReveal();
+
   return (
     <section
+      ref={sectionRef}
       id="services"
-      className="flex min-h-[calc(100vh-80px)] items-center bg-section px-5 py-8 transition-colors duration-300 lg:px-12 lg:py-10"
+      className="services-section flex min-h-[calc(100vh-80px)] items-center bg-section px-5 py-8 transition-colors duration-300 lg:px-12 lg:py-10"
     >
       <div className="mx-auto w-full max-w-7xl">
 
         {/* SECTION HEADING */}
-        <div className="mb-8 text-center">
+        <div className="services-heading mb-8 text-center">
 
           <p className="mb-1 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
             What I can do
@@ -55,10 +59,11 @@ function Services() {
         {/* SERVICE CARDS */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
-          {services.map((service) => (
+          {services.map((service, index) => (
             <div
               key={service.number}
-              className="group flex flex-col rounded-2xl border border-border/30 bg-card p-5 transition duration-300 hover:-translate-y-1 hover:border-accent/70 sm:p-6"
+              className="service-card group flex flex-col rounded-2xl border border-border/30 bg-card p-5 transition duration-300 hover:-translate-y-1 hover:border-accent/70 sm:p-6"
+              style={{ "--card-index": index }}
             >
 
               {/* NUMBER */}

@@ -1,3 +1,4 @@
+import useScrollReveal from "../hooks/useScrollReveal";
 
 const journey = [
   {
@@ -43,15 +44,18 @@ const journey = [
 ];
 
 function Experience() {
+  const sectionRef = useScrollReveal();
+
   return (
     <section
+      ref={sectionRef}
       id="experience"
-      className="bg-page px-5 py-12 transition-colors duration-300 lg:px-12 lg:py-16"
+      className="experience-section bg-page px-5 py-12 transition-colors duration-300 lg:px-12 lg:py-16"
     >
       <div className="mx-auto max-w-6xl">
 
         {/* SECTION HEADING */}
-        <div className="mb-10 text-center">
+        <div className="experience-heading mb-10 text-center">
 
           <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-accent">
             My journey
@@ -70,7 +74,7 @@ function Experience() {
         </div>
 
         {/* TIMELINE */}
-        <div className="relative">
+        <div className="experience-timeline relative">
 
           {/* CENTER VERTICAL LINE */}
           <div className="absolute bottom-4 left-[11px] top-4 w-[2px] bg-border/60 lg:left-1/2 lg:-translate-x-1/2" />
@@ -78,7 +82,8 @@ function Experience() {
           {journey.map((item, index) => (
             <div
               key={item.type}
-              className="relative mb-7 grid grid-cols-[24px_1fr] items-center gap-3 last:mb-0 lg:grid-cols-[1fr_32px_1fr] lg:gap-4"
+              style={{ "--card-index": index }}
+              className="experience-item relative mb-7 grid grid-cols-[24px_1fr] items-center gap-3 last:mb-0 lg:grid-cols-[1fr_32px_1fr] lg:gap-4"
             >
 
               {/* EXPERIENCE CARD */}
@@ -124,7 +129,7 @@ function Experience() {
               </div>
 
               {/* TIMELINE DOT */}
-              <div className="absolute left-[4px] top-5 z-10 h-4 w-4 rounded-full border-[3px] border-page bg-accent shadow-[0_0_12px_var(--border)] lg:relative lg:left-auto lg:top-auto lg:col-start-2 lg:row-start-1 lg:mx-auto lg:h-5 lg:w-5" />
+              <div className="experience-dot absolute left-[4px] top-5 z-10 h-4 w-4 rounded-full border-[3px] border-page bg-accent shadow-[0_0_12px_var(--border)] lg:relative lg:left-auto lg:top-auto lg:col-start-2 lg:row-start-1 lg:mx-auto lg:h-5 lg:w-5" />
 
             </div>
           ))}
