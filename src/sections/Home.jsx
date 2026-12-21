@@ -179,18 +179,18 @@ function Home() {
 
           {/* DOWNLOAD CV BUTTON */}
           <div className="animate-fade-delayed flex justify-center lg:justify-start">
-            <a
-              href="/Hana-Ayalew-CV.pdf"
-              download
-              className="inline-flex items-center gap-2 rounded-lg px-8 py-3 text-sm font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:opacity-90"
-              style={{
-                backgroundColor: "var(--button)",
-                boxShadow:
-                  "0 10px 25px color-mix(in srgb, var(--accent) 20%, transparent)",
-              }}
-            >
-              Download My CV
-            </a>
+<a
+  href="/Hana-Ayalew-CV.pdf"
+  download="Hana-Ayalew-CV.pdf"
+  className="inline-flex items-center gap-2 rounded-lg px-8 py-3 text-sm font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:opacity-90"
+  style={{
+    backgroundColor: "var(--button)",
+    boxShadow:
+      "0 10px 25px color-mix(in srgb, var(--accent) 20%, transparent)",
+  }}
+>
+  Download My CV
+</a>
           </div>
 
         </div>
