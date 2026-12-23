@@ -194,7 +194,7 @@ ${form.message}
               type="submit"
               className="w-full rounded-full bg-button px-5 py-2 text-xs font-semibold text-white transition hover:bg-button-hover"
             >
-              Send Message →
+              Send Message 
             </button>
 
           </form>

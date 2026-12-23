@@ -1,4 +1,5 @@
 
+import { useEffect, useRef, useState } from "react";
 import useScrollReveal from "../hooks/useScrollReveal";
 
 const services = [
@@ -30,6 +31,75 @@ const services = [
 
 function Services() {
   const sectionRef = useScrollReveal();
+  const sliderRef = useRef(null);
+
+  const [activeDot, setActiveDot] = useState(0);
+  const [totalDots, setTotalDots] = useState(1);
+
+  // Calculate the number of carousel pages.
+  useEffect(() => {
+    const slider = sliderRef.current;
+
+    if (!slider) return;
+
+    const updateDots = () => {
+      if (!slider.clientWidth) return;
+
+      const pages = Math.max(
+        1,
+        Math.ceil(slider.scrollWidth / slider.clientWidth)
+      );
+
+      setTotalDots(pages);
+      setActiveDot((current) => Math.min(current, pages - 1));
+    };
+
+    updateDots();
+
+    const resizeObserver = new ResizeObserver(updateDots);
+    resizeObserver.observe(slider);
+
+    return () => resizeObserver.disconnect();
+  }, []);
+
+  // Move to the next or previous carousel page.
+  const moveSlider = (direction) => {
+    const slider = sliderRef.current;
+
+    if (!slider) return;
+
+    slider.scrollBy({
+      left: direction * slider.clientWidth,
+      behavior: "smooth",
+    });
+  };
+
+  // Navigate using the dots.
+  const goToDot = (index) => {
+    const slider = sliderRef.current;
+
+    if (!slider) return;
+
+    slider.scrollTo({
+      left: index * slider.clientWidth,
+      behavior: "smooth",
+    });
+  };
+
+  // Keep the active dot synchronized with scrolling.
+  const handleScroll = () => {
+    const slider = sliderRef.current;
+
+    if (!slider || !slider.clientWidth) return;
+
+    const currentPage = Math.round(
+      slider.scrollLeft / slider.clientWidth
+    );
+
+    setActiveDot(
+      Math.min(currentPage, totalDots - 1)
+    );
+  };
 
   return (
     <section
@@ -57,43 +127,89 @@ function Services() {
 
         </div>
 
-        {/* SERVICE CARDS */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-5">
+        {/* SERVICE CAROUSEL */}
+        <div className="flex min-w-0 items-center gap-2 sm:gap-4 lg:gap-5">
 
-          {services.map((service, index) => (
-            <div
-              key={service.number}
-              className="service-card group flex min-w-0 flex-col rounded-xl border border-border/30 bg-card p-4 transition duration-300 hover:-translate-y-1 hover:border-accent/70 sm:rounded-2xl sm:p-5 lg:p-6"
-              style={{ "--card-index": index }}
-            >
+          {/* LEFT ARROW */}
+          <button
+            type="button"
+            onClick={() => moveSlider(-1)}
+            aria-label="Previous services"
+            className="shrink-0 rounded-full text-2xl font-light text-accent transition duration-300 hover:scale-125 hover:text-primary sm:text-3xl"
+          >
+            &lt;
+          </button>
 
-              {/* NUMBER */}
-              <span className="mb-3 block text-2xl font-bold text-accent transition group-hover:text-accent-strong sm:mb-5 sm:text-3xl">
-                {service.number}
-              </span>
-
-              {/* TITLE */}
-              <h3 className="mb-2 text-base font-bold leading-6 text-primary sm:mb-3 sm:text-lg">
-                {service.title}
-              </h3>
-
-              {/* DESCRIPTION */}
-              <p className="mb-5 flex-1 text-xs leading-5 text-muted sm:mb-6 sm:text-sm sm:leading-6">
-                {service.description}
-              </p>
-
-              {/* READ MORE BUTTON */}
-              <a
-                href="#contact"
-                className="inline-flex w-fit items-center gap-2 rounded-full border border-border px-4 py-2 text-[10px] font-semibold text-accent transition duration-300 hover:bg-button hover:text-white sm:px-5 sm:text-xs"
+          {/* SLIDING CARDS */}
+          <div
+            ref={sliderRef}
+            onScroll={handleScroll}
+            className="flex min-w-0 flex-1 snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5"
+          >
+            {services.map((service, index) => (
+              <div
+                key={service.number}
+                className="service-card group flex min-w-0 flex-[0_0_100%] snap-start flex-col rounded-xl border border-border/30 bg-card p-4 transition duration-300 hover:-translate-y-1 hover:border-accent/70 sm:flex-[0_0_calc((100%-1.25rem)/2)] sm:rounded-2xl sm:p-5 lg:flex-[0_0_calc((100%-2.5rem)/3)] lg:p-6"
+                style={{ "--card-index": index }}
               >
-                Read More →
-              </a>
 
-            </div>
-          ))}
+                {/* NUMBER */}
+                <span className="mb-3 block text-2xl font-bold text-accent transition group-hover:text-accent-strong sm:mb-5 sm:text-3xl">
+                  {service.number}
+                </span>
+
+                {/* TITLE */}
+                <h3 className="mb-2 text-base font-bold leading-6 text-primary sm:mb-3 sm:text-lg">
+                  {service.title}
+                </h3>
+
+                {/* DESCRIPTION */}
+                <p className="mb-5 flex-1 text-xs leading-5 text-muted sm:mb-6 sm:text-sm sm:leading-6">
+                  {service.description}
+                </p>
+
+                {/* READ MORE BUTTON */}
+                <a
+                  href="#contact"
+                  className="inline-flex w-fit items-center gap-2 rounded-full border border-border px-4 py-2 text-[10px] font-semibold text-accent transition duration-300 hover:bg-button hover:text-white sm:px-5 sm:text-xs"
+                >
+                  Read More 
+                </a>
+
+              </div>
+            ))}
+          </div>
+
+          {/* RIGHT ARROW */}
+          <button
+            type="button"
+            onClick={() => moveSlider(1)}
+            aria-label="Next services"
+            className="shrink-0 rounded-full text-2xl font-light text-accent transition duration-300 hover:scale-125 hover:text-primary sm:text-3xl"
+          >
+            &gt;
+          </button>
 
         </div>
+
+        {/* NAVIGATION DOTS */}
+        <div className="mt-3 flex items-center justify-center gap-2">
+          {Array.from({ length: totalDots }).map((_, index) => (
+            <button
+              key={index}
+              type="button"
+              onClick={() => goToDot(index)}
+              aria-label={`Go to services page ${index + 1}`}
+              aria-current={activeDot === index ? "true" : undefined}
+              className={`h-2 rounded-full transition-all duration-300 ${
+                activeDot === index
+                  ? "w-7 bg-accent"
+                  : "w-2 bg-border/60 hover:bg-accent/70"
+              }`}
+            />
+          ))}
+        </div>
+
       </div>
     </section>
   );
