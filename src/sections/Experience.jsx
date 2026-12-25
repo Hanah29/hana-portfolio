@@ -30,7 +30,7 @@ const journey = [
     type: "Professional Experience",
     title: "Data Encoder & Administrative Assistant",
     organization: "Omiyad Foreign Employment Agency",
-    period: "July 2026 – Present",
+    period: "July 2026 – December 2026",
     description:
       "Manage applicant information and recruitment documentation using digital platforms. Work with LMIS registration, passport and contract uploads, visa processing, medical appointments, insurance applications, and applicant verification.",
   },

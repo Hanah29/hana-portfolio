@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import useScrollReveal from "../hooks/useScrollReveal";
 
@@ -9,6 +10,7 @@ function Contact() {
     email: "",
     subject: "",
     message: "",
+    website: "",
   });
 
   const [loading, setLoading] = useState(false);
@@ -23,7 +25,6 @@ function Contact() {
       [e.target.name]: e.target.value,
     });
 
-    // Clear previous feedback when the visitor edits the form
     if (status.message) {
       setStatus({ type: "", message: "" });
     }
@@ -55,7 +56,8 @@ function Contact() {
 
       setStatus({
         type: "success",
-        message: "Your message has been sent successfully! Thank you for contacting me.",
+        message:
+          "Your message has been sent successfully! Thank you for contacting me.",
       });
 
       setForm({
@@ -63,6 +65,7 @@ function Contact() {
         email: "",
         subject: "",
         message: "",
+        website: "",
       });
     } catch (error) {
       console.error("Contact form error:", error);
@@ -162,6 +165,18 @@ function Contact() {
             className="contact-form rounded-2xl border border-border/30 bg-card p-5 transition-colors duration-300 sm:p-6"
           >
 
+            {/* HONEYPOT - HIDDEN SPAM PROTECTION */}
+            <input
+              type="text"
+              name="website"
+              value={form.website}
+              onChange={handleChange}
+              tabIndex="-1"
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute -left-[9999px]"
+            />
+
             {/* NAME */}
             <div className="mb-2">
               <label className="mb-1.5 block text-xs font-semibold text-accent">
@@ -229,6 +244,7 @@ function Contact() {
                 placeholder="Write your message..."
                 rows="2"
                 required
+                maxLength={5000}
                 className="w-full resize-y rounded-lg border border-border/30 bg-input px-4 py-2.5 text-sm text-primary outline-none transition placeholder:text-muted focus:border-accent"
               />
             </div>

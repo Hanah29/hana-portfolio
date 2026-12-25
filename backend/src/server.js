@@ -9,6 +9,8 @@ dotenv.config();
 
 const app = express();
 
+app.set("trust proxy", 1);
+
 // 1. Middleware MUST come before routes
 app.use(cors({
   origin: [
@@ -17,7 +19,7 @@ app.use(cors({
   ],
 }));
 
-app.use(express.json());
+app.use(express.json({ limit: "10kb" }));
 app.use(express.urlencoded({ extended: true }));
 
 // 2. Test backend
