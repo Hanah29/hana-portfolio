@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import useScrollReveal from "../hooks/useScrollReveal";
 
@@ -38,7 +37,7 @@ function Contact() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/messages",
+        "https://hana-portfolio-backend-h4pu.onrender.com/api/messages",
         {
           method: "POST",
           headers: {
