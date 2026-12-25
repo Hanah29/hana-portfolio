@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import useScrollReveal from "../hooks/useScrollReveal";
 
@@ -11,30 +12,71 @@ function Contact() {
     message: "",
   });
 
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState({
+    type: "",
+    message: "",
+  });
+
   const handleChange = (e) => {
     setForm({
       ...form,
       [e.target.name]: e.target.value,
     });
+
+    // Clear previous feedback when the visitor edits the form
+    if (status.message) {
+      setStatus({ type: "", message: "" });
+    }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const email = "hanaam1629@gmail.com";
+    setLoading(true);
+    setStatus({ type: "", message: "" });
 
-    const body = `
-Name: ${form.name}
-Email: ${form.email}
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/messages",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(form),
+        }
+      );
 
-${form.message}
-    `;
+      const data = await response.json();
 
-    const mailto = `mailto:${email}?subject=${encodeURIComponent(
-      form.subject
-    )}&body=${encodeURIComponent(body)}`;
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to send your message.");
+      }
 
-    window.location.href = mailto;
+      setStatus({
+        type: "success",
+        message: "Your message has been sent successfully! Thank you for contacting me.",
+      });
+
+      setForm({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("Contact form error:", error);
+
+      setStatus({
+        type: "error",
+        message:
+          error.message ||
+          "Unable to send your message. Please try again.",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -134,6 +176,7 @@ ${form.message}
                 onChange={handleChange}
                 placeholder="Enter your name"
                 required
+                maxLength={150}
                 className="w-full rounded-lg border border-border/30 bg-input px-3 py-2 text-xs text-primary outline-none transition placeholder:text-muted focus:border-accent"
               />
             </div>
@@ -151,6 +194,7 @@ ${form.message}
                 onChange={handleChange}
                 placeholder="Enter your email"
                 required
+                maxLength={255}
                 className="w-full rounded-lg border border-border/30 bg-input px-4 py-2.5 text-sm text-primary outline-none transition placeholder:text-muted focus:border-accent"
               />
             </div>
@@ -168,6 +212,7 @@ ${form.message}
                 onChange={handleChange}
                 placeholder="What is this about?"
                 required
+                maxLength={255}
                 className="w-full rounded-lg border border-border/30 bg-input px-4 py-2.5 text-sm text-primary outline-none transition placeholder:text-muted focus:border-accent"
               />
             </div>
@@ -189,12 +234,28 @@ ${form.message}
               />
             </div>
 
+            {/* STATUS MESSAGE */}
+            {status.message && (
+              <div
+                role="status"
+                aria-live="polite"
+                className={`mb-3 rounded-lg p-3 text-xs ${
+                  status.type === "success"
+                    ? "border border-green-500/30 bg-green-500/10 text-green-600"
+                    : "border border-red-500/30 bg-red-500/10 text-red-500"
+                }`}
+              >
+                {status.message}
+              </div>
+            )}
+
             {/* SUBMIT BUTTON */}
             <button
               type="submit"
-              className="w-full rounded-full bg-button px-5 py-2 text-xs font-semibold text-white transition hover:bg-button-hover"
+              disabled={loading}
+              className="w-full rounded-full bg-button px-5 py-2 text-xs font-semibold text-white transition hover:bg-button-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Send Message 
+              {loading ? "Sending..." : "Send Message"}
             </button>
 
           </form>
